@@ -1,4 +1,5 @@
 ---
+import "../styles/home.css";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Services from "../components/Services.astro";
@@ -8,9 +9,11 @@ import Secteur from "../components/Secteur.astro";
 ---
 
 <Layout>
-  <Hero />
-  <Services />
-  <Gallery />
-  <Secteur />
-  <Contact />
+  <main class="homepage">
+    <Hero />
+    <Services />
+    <Gallery />
+    <Secteur />
+    <Contact />
+  </main>
 </Layout>
