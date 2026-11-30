@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../data/blog";
+interface Props { entries: CollectionEntry<"blog">[]; nested?: boolean }
+const { entries, nested = false } = Astro.props;
+const Heading = nested ? "h3" : "h2";
+---
+{entries.length ? <div class="journal-grid">
+  {entries.map(post => <article>
+    <p class="eyebrow">{post.data.category} · <time datetime={post.data.published.toISOString().slice(0,10)}>{formatDate(post.data.published)}</time></p>
+    <Heading><a href={`/blog/${post.id}`}>{post.data.title}</a></Heading>
+    <p>{post.data.description}</p>
+  </article>)}
+</div> : <p>Les articles de cette rubrique seront disponibles ici.</p>}

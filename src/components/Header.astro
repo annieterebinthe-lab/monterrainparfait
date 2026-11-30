@@ -1,172 +1,28 @@
 ---
-const pathname = Astro.url.pathname;
-
-const navItems = [
-  { label: "Accueil", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Réalisations", href: "/#realisations" },
-  { label: "Secteur", href: "/#secteur" },
-  { label: "Contact", href: "/#contact" },
+import Icon from "./Icon.astro";
+const items = [
+  { url: "/", label: "Accueil" }, { url: "/services", label: "Prestations" },
+  { url: "/zones", label: "Zone d’intervention" }, { url: "/blog", label: "Conseils" },
 ];
-
-const isActive = (href: string) => {
-  if (href === "/") {
-    return pathname === "/";
-  }
-
-  if (href === "/services") {
-    return pathname.startsWith("/services");
-  }
-
-  return false;
-};
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const active = (url: string) => current === url || (url !== "/" && current.startsWith(url + "/"));
 ---
-
-{pathname === "/" ? (
-  <header class="home-navigation">
-    <div class="home-shell home-navigation__inner">
-      <a href="/" class="home-wordmark" aria-label="Mon Terrain Parfait, accueil">
-        <img src="/logo.png" width="44" height="44" alt="" />
-        <span>Mon Terrain Parfait<small>Débroussaillage · Entretien</small></span>
-      </a>
-      <nav class="home-navigation__links" aria-label="Navigation principale">
-        {navItems.map((item) => (
-          <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
-        ))}
-      </nav>
-      <a class="home-navigation__quote" href="#demande-devis">Devis gratuit</a>
-      <details class="home-navigation__menu" name="navigation-accueil">
-        <summary>Menu <span aria-hidden="true">☰</span></summary>
-        <nav aria-label="Navigation mobile">
-          {navItems.map((item) => (
-            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
-          ))}
-          <a href="tel:+33743528759">07 43 52 87 59</a>
-          <a href="https://wa.me/33743528759">WhatsApp</a>
-        </nav>
-      </details>
-    </div>
-  </header>
-) : (
-<header
-  class="sticky top-0 z-50 border-b border-green-950/10 bg-[#fbfaf5]/95 shadow-sm backdrop-blur"
->
-  <div
-    class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5"
-  >
-    <!-- Logo texte -->
-    <a href="/" class="flex flex-col">
-      <span class="text-2xl font-black tracking-tight text-green-950 sm:text-3xl lg:text-4xl">
-        Mon Terrain Parfait
-      </span>
-
-      <span
-        class="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-green-700 sm:text-xs sm:tracking-[0.35em]"
-      >
-        Débroussaillage • Entretien
-      </span>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Mon Terrain Parfait, accueil">
+      <span class="brand-icon"><Icon name="brand" /></span>
+      <span><strong>Mon Terrain Parfait</strong><small>Entretien des extérieurs</small></span>
     </a>
-
-    <!-- Navigation ordinateur -->
-    <nav
-      class="hidden items-center gap-8 lg:flex"
-      aria-label="Navigation principale"
-    >
-      {
-        navItems.map((item) => {
-          const active = isActive(item.href);
-
-          return (
-            <a
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              class:list={[
-                "relative py-2 font-semibold transition",
-                active
-                  ? "text-green-800"
-                  : "text-slate-700 hover:text-green-700",
-              ]}
-            >
-              {item.label}
-
-              {
-                active && (
-                  <span
-                    class="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-green-700"
-                    aria-hidden="true"
-                  />
-                )
-              }
-            </a>
-          );
-        })
-      }
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      {items.map(({url,label}) => <a href={url} aria-current={active(url) ? "page" : undefined}>{label}</a>)}
     </nav>
-
-    <!-- Boutons -->
-    <div class="flex items-center gap-3">
-      <a
-        href="https://wa.me/33743528759?text=Bonjour%2C%20je%20souhaite%20obtenir%20un%20devis%20gratuit."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden rounded-full border-2 border-green-700 px-6 py-3 font-bold text-green-800 transition hover:bg-green-700 hover:text-white md:inline-flex"
-      >
-        WhatsApp
-      </a>
-
-      <a
-        href="tel:+33743528759"
-        aria-label="Appeler Mon Terrain Parfait au 07 43 52 87 59"
-        class="rounded-full bg-green-800 px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-green-700 sm:px-6 sm:text-base"
-      >
-        <span class="hidden sm:inline">07 43 52 87 59</span>
-        <span class="sm:hidden">Appeler</span>
-      </a>
-    </div>
+    <a class="button header-cta" href="/contact">Demander un devis</a>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav aria-label="Navigation sur mobile">
+        {items.map(({url,label}) => <a href={url} aria-current={active(url) ? "page" : undefined}>{label}</a>)}
+        <a href="/contact">Contact et devis</a>
+      </nav>
+    </details>
   </div>
-
-  <!-- Navigation mobile -->
-  <nav
-    class="border-t border-green-950/10 px-4 py-3 lg:hidden"
-    aria-label="Navigation mobile"
-  >
-    <div class="mx-auto flex max-w-7xl gap-2 overflow-x-auto">
-      {
-        navItems.map((item) => {
-          const active = isActive(item.href);
-
-          return (
-            <a
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              class:list={[
-                "shrink-0 rounded-full px-4 py-2 text-sm font-bold transition",
-                active
-                  ? "bg-green-800 text-white"
-                  : "bg-green-100 text-green-950 hover:bg-green-200",
-              ]}
-            >
-              {item.label}
-            </a>
-          );
-        })
-      }
-    </div>
-  </nav>
 </header>
-)}
-
-<script>
-  const menu = document.querySelector<HTMLDetailsElement>(".home-navigation__menu");
-  if (menu) {
-    menu.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
-    });
-    menu.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) {
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-      }
-    });
-  }
-</script>

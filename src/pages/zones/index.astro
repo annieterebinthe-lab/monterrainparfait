@@ -1,0 +1,22 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { communes } from "../../data/site";
+---
+<Layout title="Zones d’intervention dans le Lot | Mon Terrain Parfait"
+        description="Secteurs desservis par Mon Terrain Parfait pour vos travaux d’entretien d’espaces verts à Luzech, Cahors et dans les communes voisines.">
+  <main id="contenu">
+    <header class="shell page-intro"><p class="eyebrow">Dans le Lot</p><h1>Zones d’intervention</h1>
+      <p class="lead">Nous intervenons autour de Luzech et de Cahors pour les travaux d’entretien, de taille et de remise au propre des extérieurs.</p></header>
+    <section class="section shell section-rule"><h2>Deux secteurs à découvrir</h2>
+      <div class="journal-grid">
+        <article><h3><a href="/zones/luzech">Luzech et alentours</a></h3><p>Préparer une intervention autour de Luzech, Douelle, Caillac, Sauzet ou Puy-l’Évêque.</p></article>
+        <article><h3><a href="/zones/cahors">Cahors et alentours</a></h3><p>Préparer un chantier à Cahors, Pradines, Mercuès, Arcambal ou dans les communes voisines.</p></article>
+      </div>
+    </section>
+    <section class="green-band"><div class="shell split"><div><h2>Communes desservies</h2>
+      <p>Votre commune ne figure pas dans la liste&nbsp;? Indiquez-la pour que nous vérifiions la possibilité d’intervenir.</p>
+      <a class="text-link" href="/contact">Vérifier pour votre commune</a></div>
+      <ul class="place-list">{communes.map(place => <li>{place}</li>)}</ul></div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ServicesList from "../../components/ServicesList.astro";
+export function getStaticPaths() {
+  return [
+    { params: { ville: "luzech" }, props: {
+      name: "Luzech", nearby: "Douelle, Caillac, Sauzet et Puy-l’Évêque",
+      intro: "Débroussaillage d’une parcelle, taille de haies ou entretien courant d’un jardin autour de Luzech.",
+      details: "Pour une parcelle envahie, précisez d’abord les accès à dégager, la surface approximative et la présence de ronces. Si l’accès au terrain est en pente ou étroit, indiquez-le dans votre demande.",
+      note: "Le devis peut distinguer la coupe, le ramassage et l’évacuation. Dites-nous si vous souhaitez conserver les déchets verts sur place.",
+      extra: { href: "/debroussaillage-luzech", label: "Voir le débroussaillage à Luzech" },
+    }},
+    { params: { ville: "cahors" }, props: {
+      name: "Cahors", nearby: "Pradines, Mercuès, Espère, Arcambal, Labastide-Marnhac et Saint-Géry-Vers",
+      intro: "Entretien de jardins, taille de haies et remise au propre d’extérieurs à Cahors et près de la ville.",
+      details: "Pour un jardin avec accès depuis la rue, indiquez la largeur du passage, la présence de marches et les possibilités de stationnement. Pour une haie, précisez si la taille est souhaitée sur une ou deux faces.",
+      note: "Si plusieurs travaux sont attendus, classez-les par ordre de priorité. Cela aide à distinguer un entretien régulier d’une remise en état ponctuelle.",
+      extra: { href: "/services/taille-haies", label: "Voir les travaux de taille de haies" },
+    }},
+  ];
+}
+const { name, nearby, intro, details, note, extra } = Astro.props;
+---
+<Layout title={`Entretien des espaces verts à ${name} | Mon Terrain Parfait`} description={intro}>
+  <main id="contenu">
+    <header class="shell page-intro"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/zones">Zones d’intervention</a></nav>
+      <p class="eyebrow">Lot · {name}</p><h1>Entretien des espaces verts à {name}</h1>
+      <p class="lead">{intro}</p><a class="button" href="/contact">Demander un devis</a></header>
+    <section class="section shell section-rule split">
+      <div><h2>Préparer votre demande à {name}</h2><p>Nous intervenons aussi autour de {nearby}.</p></div>
+      <div class="prose"><p>{details}</p><p>{note}</p><a class="text-link" href={extra.href}>{extra.label}</a></div>
+    </section>
+    <section class="section shell section-rule"><h2>Prestations dans ce secteur</h2><ServicesList /></section>
+  </main>
+</Layout>

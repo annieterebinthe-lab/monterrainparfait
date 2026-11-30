@@ -1,19 +1,56 @@
 ---
-import "../styles/home.css";
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
-import Services from "../components/Services.astro";
-import Gallery from "../components/Gallery.astro";
+import Landscape from "../components/Landscape.astro";
+import ServicesList from "../components/ServicesList.astro";
 import Contact from "../components/Contact.astro";
-import Secteur from "../components/Secteur.astro";
+import Icon from "../components/Icon.astro";
+import { contact, communes } from "../data/site";
+import { posts, formatDate } from "../data/blog";
+const latest = (await posts()).slice(0,2);
 ---
-
 <Layout>
-  <main class="homepage">
-    <Hero />
-    <Services />
-    <Gallery />
-    <Secteur />
+  <main id="contenu">
+    <section class="shell home-hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><Icon name="pin" /> Luzech · Cahors · Lot</p>
+        <h1>Entretien d’espaces verts à Luzech et Cahors</h1>
+        <p class="lead">Débroussaillage, taille de haies, nettoyage de terrain et entretien régulier pour vos extérieurs.</p>
+        <div class="actions"><a class="button" href="#contact">Demander un devis</a><a class="text-link" href="/services">Voir les prestations <Icon name="arrow" /></a></div>
+        <p class="hero-phone"><Icon name="phone" /><a href={contact.tel}>{contact.phone}</a><span>Devis gratuit et sans engagement</span></p>
+      </div>
+      <Landscape />
+    </section>
+    <section class="section shell section-rule" id="prestations">
+      <span id="services" aria-hidden="true"></span>
+      <span id="realisations" aria-hidden="true"></span>
+      <div class="section-heading"><div><p class="eyebrow">Prestations</p><h2>De quoi votre terrain a-t-il besoin&nbsp;?</h2></div>
+      <p>De l’entretien courant à la remise au propre, choisissez les travaux adaptés à votre extérieur.</p></div>
+      <ServicesList />
+      <a class="text-link" href="/services">Toutes les prestations <Icon name="arrow" /></a>
+    </section>
+    <section class="green-band" id="secteur">
+      <div class="shell split">
+        <div><p class="eyebrow"><Icon name="pin" /> Zone d’intervention</p><h2>Auprès de vous, dans le Lot.</h2>
+        <p>Nous intervenons à Luzech, Cahors et dans les communes voisines. Indiquez votre commune lors de la demande de devis.</p>
+        <a class="text-link" href="/zones">Consulter les secteurs <Icon name="arrow" /></a></div>
+        <ul class="place-list">{communes.map(place => <li>{place}</li>)}</ul>
+      </div>
+    </section>
+    <section class="section shell split" id="devis">
+      <div><p class="eyebrow">Votre demande de devis</p><h2>Un devis adapté à votre terrain.</h2>
+      <p class="lead">La surface, l’accès et l’état de la végétation nous permettent de préciser les travaux à prévoir.</p></div>
+      <ol class="steps">
+        <li><strong>Décrivez votre besoin</strong><p>Indiquez la commune, la prestation et les accès.</p></li>
+        <li><strong>Convenons du périmètre</strong><p>Nous précisons les travaux souhaités, les finitions et le devenir des déchets verts.</p></li>
+        <li><strong>Recevez votre devis gratuit</strong><p>Vous pouvez l’examiner avant de décider de la suite.</p></li>
+      </ol>
+    </section>
+    {latest.length > 0 && <section class="section shell section-rule">
+      <div class="section-heading"><div><p class="eyebrow">Conseils</p><h2>Le carnet d’entretien</h2></div>
+        <a class="text-link" href="/blog">Tous les articles <Icon name="arrow" /></a></div>
+      <div class="journal-grid">{latest.map(post => <article><p class="eyebrow">{post.data.category} · {formatDate(post.data.published)}</p>
+        <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3><p>{post.data.description}</p></article>)}</div>
+    </section>}
     <Contact />
   </main>
 </Layout>

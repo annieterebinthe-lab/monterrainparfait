@@ -1,0 +1,21 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import BlogList from "../../../components/BlogList.astro";
+import { categories, posts } from "../../../data/blog";
+export async function getStaticPaths() {
+  const all = await posts();
+  return categories.map(category => ({
+    params: { categorie: category.slug },
+    props: { category, entries: all.filter(post => post.data.category === category.name) },
+  })).filter(({props}) => props.entries.length > 0);
+}
+const { category, entries } = Astro.props;
+---
+<Layout title={`${category.name} · Articles | Mon Terrain Parfait`}
+        description={`Retrouvez les conseils de Mon Terrain Parfait sur le thème ${category.name.toLowerCase()}, utiles pour vos extérieurs dans le Lot.`}>
+  <main id="contenu"><header class="shell page-intro">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/blog">Carnet d’entretien</a></nav>
+    <p class="eyebrow">Catégorie</p><h1>{category.name}</h1>
+    <a class="text-link" href={`/services/${category.service}`}>Découvrir la prestation</a>
+  </header><section class="section shell section-rule" aria-label="Articles de la catégorie"><BlogList entries={entries} /></section></main>
+</Layout>

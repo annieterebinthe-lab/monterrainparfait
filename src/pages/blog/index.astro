@@ -1,0 +1,17 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BlogList from "../../components/BlogList.astro";
+import { categories, posts } from "../../data/blog";
+const entries = await posts();
+---
+<Layout title="Le carnet d’entretien des extérieurs | Mon Terrain Parfait"
+        description="Conseils pratiques pour préparer un débroussaillage, une taille de haies ou l’entretien d’un terrain à Luzech et Cahors.">
+  <main id="contenu">
+    <header class="shell page-intro"><p class="eyebrow">Le blog de Mon Terrain Parfait</p><h1>Le carnet d’entretien</h1>
+      <p class="lead">Des repères concrets pour préparer des travaux, préciser un devis et entretenir votre extérieur dans le Lot.</p>
+      <nav aria-label="Catégories des articles"><ul class="chips">{categories.filter(cat => entries.some(e => e.data.category === cat.name))
+        .map(cat => <li><a href={`/blog/categorie/${cat.slug}`}>{cat.name}</a></li>)}</ul></nav>
+    </header>
+    <section class="section shell section-rule" aria-label="Articles publiés"><BlogList entries={entries} /></section>
+  </main>
+</Layout>
