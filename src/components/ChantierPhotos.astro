@@ -1,0 +1,38 @@
+---
+const photos = [
+  { slug: "terrain-herbe-rase", alt: "Terrain à l’herbe rase en bordure d’arbres", height: 1277 },
+  { slug: "herbes-hautes-cloture", alt: "Hautes herbes sèches au pied d’une clôture grillagée", height: 1138 },
+];
+---
+<div class="chantier-photos">
+  {photos.map(({ slug, alt, height }) => (
+    <figure>
+      <img src={`/realisations/${slug}-640.webp`}
+           srcset={`/realisations/${slug}-360.webp 360w, /realisations/${slug}-640.webp 640w`}
+           sizes="(max-width: 700px) calc(100vw - 3rem), 500px"
+           width="640" height={height} loading="lazy" decoding="async" alt={alt} />
+      <figcaption>{alt}</figcaption>
+    </figure>
+  ))}
+</div>
+<style>
+  .chantier-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin-block: 1.5rem 2rem;
+  }
+  figure { margin: 0; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: .5rem;
+  }
+  figcaption { margin-top: .65rem; font-size: .9rem; }
+  @media (max-width: 700px) {
+    .chantier-photos { grid-template-columns: 1fr; }
+  }
+</style>

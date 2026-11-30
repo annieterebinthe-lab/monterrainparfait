@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ChantierPhotos from "../../components/ChantierPhotos.astro";
 import ServicePage from "../../components/ServicePage.astro";
 ---
 
@@ -87,5 +88,11 @@ import ServicePage from "../../components/ServicePage.astro";
         answer: "Oui, nous pouvons assurer leur évacuation selon votre demande."
       }
     ]}
-  />
+  >
+    <section slot="realisations" class="section shell section-rule">
+      <h2>Le débroussaillage en images</h2>
+      <ChantierPhotos />
+      <a class="text-link" href="/realisations">Voir les réalisations</a>
+    </section>
+  </ServicePage>
 </Layout>

@@ -39,6 +39,7 @@ const schema = {
     <div><p class="eyebrow">Votre terrain</p><h2>Comment préparer les travaux</h2></div>
     <div class="prose">{detailedContent.map(paragraph => <p>{paragraph}</p>)}</div>
   </section>}
+  <slot name="realisations" />
   <section class="green-band">
     <div class="shell split"><div><h2>Où intervenons-nous&nbsp;?</h2><a class="text-link" href="/zones">Voir les secteurs <Icon name="arrow" /></a></div>
       <ul class="place-list">{serviceAreas.map(area => <li>{area}</li>)}</ul></div>
