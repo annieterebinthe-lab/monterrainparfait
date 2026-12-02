@@ -88,18 +88,27 @@ const socialImage = new URL(image, siteUrl).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
 
-    <!-- Données structurées -->
+    <!-- Données structurées Schema.org LandscapingService -->
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        name: "Mon Terrain Parfait",
-        url: siteUrl,
-        telephone: "+33743528759",
-        email: "monterrainparfait@outlook.fr",
-        description,
-        areaServed: [
+        "@type": "LandscapingService",
+        "name": "Mon Terrain Parfait",
+        "image": socialImage,
+        "telephone": "+33743528759",
+        "email": "monterrainparfait@outlook.fr",
+        "url": siteUrl,
+        "description": description,
+        "priceRange": "€€",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Luzech",
+          "addressRegion": "Occitanie",
+          "postalCode": "46140",
+          "addressCountry": "FR"
+        },
+        "areaServed": [
           "Luzech",
           "Cahors",
           "Pradines",
@@ -108,39 +117,20 @@ const socialImage = new URL(image, siteUrl).toString();
           "Douelle",
           "Caillac",
           "Espère",
+          "Arcambal",
+          "Labastide-Marnhac",
+          "Sauzet",
+          "Saint-Géry-Vers",
+          "Lot"
         ],
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Luzech",
-          addressRegion: "Occitanie",
-          postalCode: "46140",
-          addressCountry: "FR",
-        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "addressLocality": "Luzech",
+          "postalCode": "46140"
+        }
       })}
     />
-  
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LandscapingService",
-      "name": "Mon Terrain Parfait",
-      "image": "https://monterrainparfait.fr/partage-mon-terrain-parfait.png",
-      "telephone": "+33743528759",
-      "email": "monterrainparfait@outlook.fr",
-      "url": "https://monterrainparfait.fr",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Luzech",
-        "postalCode": "46140",
-        "addressRegion": "Occitanie",
-        "addressCountry": "FR"
-      },
-      "areaServed": ["Luzech", "Cahors", "Pradines", "Puy-l'Évêque", "Mercuès", "Douelle", "Lot"],
-      "priceRange": "€€"
-    }
-    </script>
-  
-</head>
+  </head>
 
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
