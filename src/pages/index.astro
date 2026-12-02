@@ -4,6 +4,7 @@ import Landscape from "../components/Landscape.astro";
 import ServicesList from "../components/ServicesList.astro";
 import ChantierPhotos from "../components/ChantierPhotos.astro";
 import Contact from "../components/Contact.astro";
+import FAQ from "../components/FAQ.astro";
 import Icon from "../components/Icon.astro";
 import { contact, communes } from "../data/site";
 import { posts, formatDate } from "../data/blog";
@@ -63,6 +64,7 @@ const latest = (await posts()).slice(0,2);
       <div class="journal-grid">{latest.map(post => <article><p class="eyebrow">{post.data.category} · {formatDate(post.data.published)}</p>
         <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3><p>{post.data.description}</p></article>)}</div>
     </section>}
+    <FAQ />
     <Contact />
   </main>
 </Layout>

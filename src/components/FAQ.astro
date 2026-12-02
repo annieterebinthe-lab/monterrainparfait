@@ -1,0 +1,93 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section class="section shell section-rule" id="faq">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2>Tout savoir sur nos interventions dans le Lot</h2>
+    </div>
+    <p>Retrouvez les réponses aux questions les plus courantes sur le débroussaillage, les obligations légales et nos prestations.</p>
+  </div>
+
+  <div class="faq-grid" style="display: grid; gap: 1.5rem; margin-top: 2rem;">
+    <details class="faq-item" style="background: var(--card-bg, #f4f7f5); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(0,0,0,0.08);">
+      <summary style="font-weight: 700; cursor: pointer; font-size: 1.1rem; color: var(--heading-color, #062f24);">
+        Quelles sont les obligations de débroussaillage (OLD) dans le Lot (46)&nbsp;?
+      </summary>
+      <p style="margin-top: 1rem; line-height: 1.6; color: #4a5568;">
+        Dans le département du Lot, le débroussaillage réglementaire (OLD) est obligatoire autour des constructions sur une profondeur de 50 mètres pour se protéger contre les risques d'incendie de forêt, notamment à proximité des zones boisées. Cela concerne la coupe des broussailles, l'élagage des arbres bas et l'élimination des déchets végétaux.
+      </p>
+    </details>
+
+    <details class="faq-item" style="background: var(--card-bg, #f4f7f5); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(0,0,0,0.08);">
+      <summary style="font-weight: 700; cursor: pointer; font-size: 1.1rem; color: var(--heading-color, #062f24);">
+        Intervenez-vous sur les terrains en pente ou difficiles d'accès&nbsp;?
+      </summary>
+      <p style="margin-top: 1rem; line-height: 1.6; color: #4a5568;">
+        Oui, notre matériel et notre expertise nous permettent d'intervenir sur des terrains en pente, en terrasses ou présentant des accès délicats à Luzech, Cahors et dans les environs, pour le débroussaillage et le nettoyage de parcelles.
+      </p>
+    </details>
+
+    <details class="faq-item" style="background: var(--card-bg, #f4f7f5); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(0,0,0,0.08);">
+      <summary style="font-weight: 700; cursor: pointer; font-size: 1.1rem; color: var(--heading-color, #062f24);">
+        Comment sont calculés les tarifs et le devis pour l'entretien d'espaces verts&nbsp;?
+      </summary>
+      <p style="margin-top: 1rem; line-height: 1.6; color: #4a5568;">
+        Le devis est entièrement gratuit et sans engagement. Il est établi en fonction de la surface du terrain, de la densité de la végétation (ronces, arbustes, herbes hautes), de la configuration des lieux (pente, obstacles) et du devenir des déchets verts (évacuation ou broyage sur place).
+      </p>
+    </details>
+
+    <details class="faq-item" style="background: var(--card-bg, #f4f7f5); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(0,0,0,0.08);">
+      <summary style="font-weight: 700; cursor: pointer; font-size: 1.1rem; color: var(--heading-color, #062f24);">
+        Quelles sont les communes desservies par Mon Terrain Parfait&nbsp;?
+      </summary>
+      <p style="margin-top: 1rem; line-height: 1.6; color: #4a5568;">
+        Nous intervenons principalement à Luzech, Cahors, Pradines, Puy-l'Évêque, Mercuès, Douelle, Caillac, Espère, Arcambal, Labastide-Marnhac, Sauzet, Saint-Géry-Vers et dans l'ensemble du département du Lot (46).
+      </p>
+    </details>
+  </div>
+
+  <!-- JSON-LD FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Quelles sont les obligations de débroussaillage (OLD) dans le Lot (46) ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dans le département du Lot, le débroussaillage réglementaire (OLD) est obligatoire autour des constructions sur une profondeur de 50 mètres pour se protéger contre les risques d'incendie de forêt, notamment à proximité des zones boisées. Cela concerne la coupe des broussailles, l'élagage des arbres bas et l'élimination des déchets végétaux."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Intervenez-vous sur les terrains en pente ou difficiles d'accès ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui, notre matériel et notre expertise nous permettent d'intervenir sur des terrains en pente, en terrasses ou présentant des accès délicats à Luzech, Cahors et dans les environs, pour le débroussaillage et le nettoyage de parcelles."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment sont calculés les tarifs et le devis pour l'entretien d'espaces verts ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le devis est entièrement gratuit et sans engagement. Il est établi en fonction de la surface du terrain, de la densité de la végétation (ronces, arbustes, herbes hautes), de la configuration des lieux (pente, obstacles) et du devenir des déchets verts (évacuation ou broyage sur place)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles sont les communes desservies par Mon Terrain Parfait ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nous intervenons principalement à Luzech, Cahors, Pradines, Puy-l'Évêque, Mercuès, Douelle, Caillac, Espère, Arcambal, Labastide-Marnhac, Sauzet, Saint-Géry-Vers et dans l'ensemble du département du Lot (46)."
+        }
+      }
+    ]
+  }
+  </script>
+</section>
